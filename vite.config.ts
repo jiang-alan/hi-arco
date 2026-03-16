@@ -17,4 +17,19 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url))
     },
   },
+  server: {
+    port: 6031,
+  },
+  css: {
+    preprocessorOptions: {
+      less: {
+        // 全局变量、混入等配置
+        additionalData: `@import "@/style/variables.less";`,
+        // modifyVars: {
+        //   'primary-color': '#1890ff',
+        // },
+        javascriptEnabled: true,
+      }
+    }
+  }
 })
