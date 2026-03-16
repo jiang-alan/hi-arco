@@ -1,8 +1,9 @@
 <script setup lang="ts">
+
 </script>
 
 <template>
-<div>About</div>
+<div class="user-info">user info</div>
 </template>
 
 <style scoped>
