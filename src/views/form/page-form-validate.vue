@@ -52,7 +52,7 @@ async function onSave() {
     <a-form-item label="年龄" field="age" :rules="[{required: true, message: '必填, 范围在1~150', type: 'number', min: 1, max: 150}]">
       <a-input-number v-model="userInfo.age" :precision="0"/>
     </a-form-item>
-    <a-form-item label="日志" field="log" :rules="[{required: true, message: '必填', type: 'array'}]">
+    <a-form-item label="日志" field="log" validate-trigger="change" :rules="[{required: true, message: '必填', type: 'array'}]">
       <div style="width: 100%">
         <a-table :data="userInfo.log" :scroll="{x: 500, y: 200}" :pagination="false" bordered>
           <template #columns>
