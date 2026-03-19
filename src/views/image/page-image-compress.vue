@@ -1,12 +1,28 @@
 <script setup lang="ts">
 
-import {ref} from "vue";
+import {onMounted, ref} from "vue";
 import {getImageSize, type ImageSize} from "@/views/image/util.ts";
+import { Vips } from 'wasm-vips';
+
 
 const inputRef = ref<HTMLInputElement | null>(null);
 const imgFile = ref<File | null>(null);
 const imgSize = ref<ImageSize | undefined>(undefined);
 const imgUrl = ref<string>('');
+let myVips: Vips | null = null;
+
+onMounted(async () => {
+  try {
+    myVips = await Vips.init();
+    console.log('wasm-vips 初始化成功');
+  } catch (error) {
+    console.error('wasm-vips 初始化失败:', error);
+  }
+})
+
+// async function initVips() {
+//   const handler = await vips()
+// }
 
 function onChooseImg() {
   if (!inputRef.value) {
@@ -26,7 +42,11 @@ async function onSelectedFile() {
   imgFile.value = file;
   imgSize.value = await getImageSize(file)
   imgUrl.value = URL.createObjectURL(file)
+
+
 }
+
+
 
 </script>
 
