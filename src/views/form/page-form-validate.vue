@@ -39,6 +39,7 @@ async function onSave() {
     return
   }
   console.info('data', userInfo.value)
+  Message.success({content: '验证通过'})
 }
 
 </script>
